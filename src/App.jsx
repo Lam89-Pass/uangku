@@ -36,7 +36,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>DompetKu — Catatan Keuangan Pribadi</h1>
+        <h1>Manajemen Keuangan Pribadi</h1>
         <p>Pantau arus kas harian secara rapi dan terstruktur</p>
       </header>
 
