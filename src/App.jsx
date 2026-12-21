@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './App.css';
+import TransactionForm from './components/TransactionForm';
 
 function App() {
   const [transactions, setTransactions] = useState(() => {
@@ -22,12 +23,20 @@ function App() {
     localStorage.setItem('catatan-keuangan-data', JSON.stringify(transactions));
   }, [transactions]);
 
+  const handleAddTransaction = (newTx) => {
+    setTransactions([newTx, ...transactions]);
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Pantau arus kas harian secara rapi dan terstruktur</p>
       </header>
+      <section className="kartu">
+        <h2>Tambah Transaksi Baru</h2>
+        <TransactionForm onAddTransaction={handleAddTransaction} />
+      </section>
       <section className="kartu">
         <p>Total transaksi tersimpan: {transactions.length}</p>
       </section>
