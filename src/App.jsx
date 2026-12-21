@@ -34,27 +34,41 @@ function App() {
   };
 
   return (
-    <div className="wadah">
-      <header className="header-app">
-        <h1>Manajemen Keuangan Pribadi</h1>
-        <p>Pantau arus kas harian secara rapi dan terstruktur</p>
+    <>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <span className="brand">
+            UangKu<span className="brand-dot">.</span>
+          </span>
+        </div>
       </header>
 
-      <SummaryCards transactions={transactions} />
+      <main className="wadah">
+        <div className="header-app">
+          <h1>Manajemen Keuangan Pribadi</h1>
+          <p>Pantau arus kas harian secara rapi dan terstruktur</p>
+        </div>
 
-      <section className="kartu">
-        <h2>Tambah Transaksi Baru</h2>
-        <TransactionForm onAddTransaction={handleAddTransaction} />
-      </section>
+        <div className="layout-utama">
+          <div className="kolom-kiri">
+            <SummaryCards transactions={transactions} />
 
-      <section className="kartu">
-        <h2>Riwayat Transaksi</h2>
-        <TransactionList
-          transactions={transactions}
-          onDeleteTransaction={handleDeleteTransaction}
-        />
-      </section>
-    </div>
+            <section className="kartu">
+              <div className="kartu-judul">Riwayat Transaksi</div>
+              <TransactionList
+                transactions={transactions}
+                onDeleteTransaction={handleDeleteTransaction}
+              />
+            </section>
+          </div>
+
+          <aside className="kartu">
+            <div className="kartu-judul">Tambah Transaksi Baru</div>
+            <TransactionForm onAddTransaction={handleAddTransaction} />
+          </aside>
+        </div>
+      </main>
+    </>
   );
 }
 

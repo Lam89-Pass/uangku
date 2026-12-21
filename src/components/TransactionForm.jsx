@@ -1,4 +1,57 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+
+const JENIS_OPTIONS = ['Pemasukan', 'Pengeluaran'];
+const KATEGORI_OPTIONS = ['Gaji', 'Uang Saku', 'Makan', 'Transport', 'Tagihan', 'Lainnya'];
+
+function CustomDropdown({ value, options, onChange, ariaLabel }) {
+    const [open, setOpen] = useState(false);
+    const wrapperRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    return (
+        <div className="dropdown-wrap" ref={wrapperRef}>
+            <button
+                type="button"
+                className={`dropdown-trigger ${open ? 'terbuka' : ''}`}
+                aria-label={ariaLabel}
+                aria-expanded={open}
+                onClick={() => setOpen((prev) => !prev)}
+            >
+                <span>{value}</span>
+                <span className={`dropdown-chevron ${open ? 'putar' : ''}`}>▾</span>
+            </button>
+
+            {open && (
+                <ul className="dropdown-menu" role="listbox">
+                    {options.map((opt) => (
+                        <li key={opt}>
+                            <button
+                                type="button"
+                                className={`dropdown-item ${opt === value ? 'terpilih' : ''}`}
+                                onClick={() => {
+                                    onChange(opt);
+                                    setOpen(false);
+                                }}
+                            >
+                                <span>{opt}</span>
+                                {opt === value && <span className="dropdown-cek">✓</span>}
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+}
 
 function TransactionForm({ onAddTransaction }) {
     const [title, setTitle] = useState('');
@@ -28,44 +81,53 @@ function TransactionForm({ onAddTransaction }) {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
-            <div className="baris" style={{ marginBottom: '8px' }}>
+        <form className="kartu-body" onSubmit={handleSubmit}>
+            <div className="field-grup">
                 <input
                     className="input"
                     type="text"
+                    aria-label="Deskripsi transaksi"
                     placeholder="Deskripsi transaksi (maks. 60 karakter)..."
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                 />
+                {terlaluPanjang && (
+                    <p className="galat">Deskripsi maksimal 60 karakter ({title.length}/60).</p>
+                )}
+            </div>
+
+            <div className="field-grup">
                 <input
                     className="input"
                     type="number"
+                    aria-label="Nominal"
                     placeholder="Nominal (Rp)"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    style={{ maxWidth: '160px' }}
                 />
             </div>
-            <div className="baris">
-                <select className="select" value={type} onChange={(e) => setType(e.target.value)}>
-                    <option value="Pemasukan">Pemasukan</option>
-                    <option value="Pengeluaran">Pengeluaran</option>
-                </select>
-                <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
-                    <option value="Gaji">Gaji</option>
-                    <option value="Uang Saku">Uang Saku</option>
-                    <option value="Makan">Makan</option>
-                    <option value="Transport">Transport</option>
-                    <option value="Tagihan">Tagihan</option>
-                    <option value="Lainnya">Lainnya</option>
-                </select>
-                <button className="tombol" type="submit" disabled={tidakValid}>
-                    Tambah Transaksi
-                </button>
+
+            <div className="field-grup">
+                <CustomDropdown
+                    value={type}
+                    options={JENIS_OPTIONS}
+                    onChange={setType}
+                    ariaLabel="Jenis transaksi"
+                />
             </div>
-            {terlaluPanjang && (
-                <p className="galat">Deskripsi maksimal 60 karakter ({title.length}/60).</p>
-            )}
+
+            <div className="field-grup">
+                <CustomDropdown
+                    value={category}
+                    options={KATEGORI_OPTIONS}
+                    onChange={setCategory}
+                    ariaLabel="Kategori transaksi"
+                />
+            </div>
+
+            <button className="tombol tombol-submit" type="submit" disabled={tidakValid}>
+                + Tambah Transaksi
+            </button>
         </form>
     );
 }

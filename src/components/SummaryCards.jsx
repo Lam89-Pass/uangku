@@ -17,20 +17,20 @@ function SummaryCards({ transactions }) {
     const saldo = totalPemasukan - totalPengeluaran;
 
     return (
-        <div className="grid-ringkasan">
+        <section className="grid-ringkasan" aria-label="Ringkasan keuangan">
             <div className="kartu-saldo">
-                <span>Total Saldo</span>
+                <span className="label-saldo">Total Saldo</span>
                 <strong className="teks-saldo">{formatRupiah(saldo)}</strong>
             </div>
             <div className="kartu-saldo">
-                <span>Total Pemasukan</span>
+                <span className="label-saldo teks-masuk">↑ Total Pemasukan</span>
                 <strong className="teks-masuk">{formatRupiah(totalPemasukan)}</strong>
             </div>
             <div className="kartu-saldo">
-                <span>Total Pengeluaran</span>
+                <span className="label-saldo teks-keluar">↓ Total Pengeluaran</span>
                 <strong className="teks-keluar">{formatRupiah(totalPengeluaran)}</strong>
             </div>
-        </div>
+        </section>
     );
 }
 
